@@ -1,0 +1,144 @@
+<div *ngIf="loading" class="text-center text-gray-500 p-4">Chargement...</div>
+<div *ngIf="error" class="text-red-500">{{ error }}</div>
+<main>
+<div *ngIf="stats && !loading"  class="container">
+   <ul class="box-info">
+  <li>
+    <div class="icon-box bg-blue-100 text-blue-600">
+      <i class="fas fa-comments"></i>
+    </div>
+    <div class="text">
+      <h3>{{ stats.total_feedbacks }}</h3>
+      <p>Feedbacks</p>
+    </div>
+  </li>
+  <li>
+    <div class="icon-box bg-yellow-100 text-yellow-500">
+      <i class="fas fa-chart-line"></i>
+    </div>
+    <div class="text">
+      <h3>{{ stats.rdv_demandes }}</h3>
+      <p>Rendez-vous</p>
+    </div>
+  </li>
+</ul>
+
+  <div class="chart-container">
+    <div class="chart-card">
+      <div class="chart-header">Évolution par date</div>
+      <canvas baseChart [data]="timelineChartData" [type]="'line'"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">Par Module</div>
+      <canvas baseChart [data]="moduleChartData" [type]="'bar'"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">Tons dominants</div>
+      <canvas baseChart [data]="toneChartData" [type]="'doughnut'"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">Par Catégorie</div>
+      <canvas baseChart [data]="categoryChartData" [type]="'pie'"></canvas>
+    </div>
+  </div>
+</div>
+</main>
+
+
+ <!-- 
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="stat-card">
+      <h3>Feedbacks</h3>
+      <p>{{ stats.total_feedbacks }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Rendez-vous</h3>
+      <p>{{ stats.rdv_demandes }}</p>
+    </div>
+  </div>-->
+<!--<div *ngIf="loading" class="text-center text-gray-500 p-4">Chargement...</div>
+<div *ngIf="error" class="text-red-500">{{ error }}</div>
+
+<div *ngIf="stats && !loading" class="p-6 space-y-6">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="bg-white shadow-lg p-4 rounded-xl text-center">
+      <h3 class="text-lg font-semibold">Feedbacks</h3>
+      <p class="text-2xl font-bold">{{ stats.total_feedbacks }}</p>
+    </div>
+    <div class="bg-white shadow-lg p-4 rounded-xl text-center">
+      <h3 class="text-lg font-semibold">Rendez-vous</h3>
+      <p class="text-2xl font-bold">{{ stats.rdv_demandes }}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white shadow-md p-4 rounded-xl">
+      <h3 class="text-lg font-semibold mb-2">Par Catégorie</h3>
+      <canvas baseChart
+              [data]="categoryChartData"
+              [type]="'pie'">
+      </canvas>
+    </div>
+
+    <div class="bg-white shadow-md p-4 rounded-xl">
+      <h3 class="text-lg font-semibold mb-2">Par Module</h3>
+      <canvas baseChart
+              [data]="moduleChartData"
+              [type]="'bar'">
+      </canvas>
+    </div>
+
+    <div class="bg-white shadow-md p-4 rounded-xl md:col-span-2">
+      <h3 class="text-lg font-semibold mb-2">Tons dominants</h3>
+      <canvas baseChart
+              [data]="toneChartData"
+              [type]="'doughnut'">
+      </canvas>
+    </div>
+    <div class="bg-white shadow-md p-4 rounded-xl md:col-span-2">
+  <h3 class="text-lg font-semibold mb-2">Évolution par date</h3>
+  <canvas baseChart
+          [data]="timelineChartData"
+          [type]="'line'">
+  </canvas>
+</div>
+  </div>
+</div>
+-->
+
+<!--<div *ngIf="loading">Chargement des statistiques...</div>
+<div *ngIf="error">{{ error }}</div>
+
+<div *ngIf="stats && !loading">
+  <h2>Statistiques des Feedbacks</h2>
+  <ul>
+    <li><strong>Total des feedbacks :</strong> {{ stats.total_feedbacks }}</li>
+    <li><strong>Rendez-vous demandés :</strong> {{ stats.rdv_demandes }}</li>
+  </ul>
+
+  <h3>Répartition par catégorie</h3>
+  <ul>
+    <li *ngFor="let category of stats.categories | keyvalue">
+      {{ category.key }} : {{ category.value }}
+    </li>
+  </ul>
+
+  <h3>Répartition par module</h3>
+  <ul>
+    <li *ngFor="let module of stats.modules | keyvalue">
+      {{ module.key }} : {{ module.value }}
+    </li>
+  </ul>
+
+  <h3>Ton dominant</h3>
+  <ul>
+    <li *ngFor="let tone of stats.ton_dominant | keyvalue">
+      {{ tone.key }} : {{ tone.value }}
+    </li>
+  </ul>
+</div>-->
+
+
