@@ -1,0 +1,166 @@
+<!--<form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()">
+  <label>Nom : <input formControlName="nom" /></label><br />
+  <label>Email : <input formControlName="email" type="email" /></label><br />
+  <label>Adresse : <input formControlName="adresse" /></label><br />
+  <label>Téléphone : <input formControlName="telephone" /></label><br />
+  <label>Année d'étude : <input formControlName="annee" /></label><br />
+  <label>Matière concernée : <input formControlName="matiere" /></label><br />
+  <label>Clarté des explications (1 à 5) : <input formControlName="clarte" type="number" min="1" max="5" /></label><br />
+  <label>Rythme du cours : <input formControlName="rythme" /></label><br />
+  <label>Compréhension du dernier module : <input formControlName="comprehension" /></label><br />
+  <label>Difficultés rencontrées : <textarea formControlName="difficultes"></textarea></label><br />
+  <label>Problèmes techniques : <textarea formControlName="problemesTechniques"></textarea></label><br />
+  <label>Suggestions : <textarea formControlName="suggestions"></textarea></label><br />
+  <label>Souhaites-tu un RDV ? <input formControlName="rdvResponsable" /></label><br />
+  <button type="submit">Envoyer</button>
+</form>-->
+
+<form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()" class="form-card">
+
+  <div class="form-row">
+    <div class="form-column">
+  <label for="nom">Nom</label>
+  <input id="nom" formControlName="nom" />
+  <div class="error" *ngIf="feedbackForm.get('nom')?.touched && feedbackForm.get('nom')?.invalid">
+    Le nom est requis.
+  </div>
+</div>
+    <div class="form-column">
+  <label for="email">Email</label>
+  <input id="email" formControlName="email" type="email" />
+  <div class="error" *ngIf="feedbackForm.get('email')?.touched && feedbackForm.get('email')?.invalid">
+    <div *ngIf="feedbackForm.get('email')?.errors?.['required']">Email requis.</div>
+    <div *ngIf="feedbackForm.get('email')?.errors?.['email']">Format d'email invalide.</div>
+  </div>
+</div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-column">
+      <label for="adresse">Adresse</label>
+      <input id="adresse" formControlName="adresse" required />
+    <div class="error" *ngIf="feedbackForm.get('adresse')?.touched && feedbackForm.get('adresse')?.invalid">
+      L'adresse est requise.
+    </div>
+  </div>
+    <div class="form-column">
+      <label for="telephone">Téléphone</label>
+      <input id="telephone" formControlName="telephone" type="tel" required />
+    <div class="error" *ngIf="feedbackForm.get('telephone')?.touched && feedbackForm.get('telephone')?.invalid">
+      Le téléphone est requis.
+    </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-column">
+      <label for="annee">Année d'étude</label>
+      <input id="annee" formControlName="annee" required />
+    <div class="error" *ngIf="feedbackForm.get('annee')?.touched && feedbackForm.get('annee')?.invalid">
+      L'année d'étude est requise.
+    </div>
+    </div>
+    <div class="form-column">
+      <label for="matiere">Matière concernée</label>
+       <input id="matiere" formControlName="matiere" required />
+    <div class="error" *ngIf="feedbackForm.get('matiere')?.touched && feedbackForm.get('matiere')?.invalid">
+      La matière concernée est requise.
+    </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-column">
+  <label for="clarte">Clarté des explications (1 à 5)</label>
+   <input
+      id="clarte"
+      type="range"
+      formControlName="clarte"
+      min="1"
+      max="5"
+      step="1"
+      (input)="clarteValue = feedbackForm.get('clarte')?.value"
+      required
+    />
+    <div class="range-value">Valeur sélectionnée : {{ clarteValue || 3 }}</div>
+    <div class="error" *ngIf="feedbackForm.get('clarte')?.touched && feedbackForm.get('clarte')?.invalid">
+      La clarté des explications est requise.
+    </div>
+  </div>
+
+    <div class="form-column">
+      <label for="rythme">Rythme du cours</label>
+      <input id="rythme" formControlName="rythme" required />
+    <div class="error" *ngIf="feedbackForm.get('rythme')?.touched && feedbackForm.get('rythme')?.invalid">
+      Le rythme du cours est requis.
+    </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-column">
+      <label for="comprehension">Compréhension du dernier module</label>
+      <input id="comprehension" formControlName="comprehension" required />
+    <div class="error" *ngIf="feedbackForm.get('comprehension')?.touched && feedbackForm.get('comprehension')?.invalid">
+      La compréhension du dernier module est requise.
+    </div>
+    </div>
+   <div class="form-column">
+  <label>Souhaites-tu un RDV ?</label>
+  <div class="radio-group">
+    <label>
+      <input
+        type="radio"
+        formControlName="rdvResponsable"
+        value="Oui"
+      />
+      Oui
+    </label>
+    <label>
+      <input
+        type="radio"
+        formControlName="rdvResponsable"
+        value="Non"
+      />
+      Non
+    </label>
+    <div class="error" *ngIf="feedbackForm.get('rdvResponsable')?.touched && feedbackForm.get('rdvResponsable')?.invalid">
+    Merci de choisir Oui ou Non.
+  </div>
+  </div>
+</div>
+
+  </div>
+  <div class="form-row">
+    <div class="form-column-full">
+      <label for="difficultes">Difficultés rencontrées</label>
+      <textarea id="difficultes" formControlName="difficultes" required></textarea>
+    <div class="error" *ngIf="feedbackForm.get('difficultes')?.touched && feedbackForm.get('difficultes')?.invalid">
+      Merci de décrire les difficultés rencontrées.
+    </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-column-full">
+      <label for="problemesTechniques">Problèmes techniques</label>
+<textarea id="problemesTechniques" formControlName="problemesTechniques" required></textarea>
+    <div class="error" *ngIf="feedbackForm.get('problemesTechniques')?.touched && feedbackForm.get('problemesTechniques')?.invalid">
+      Merci de décrire les problèmes techniques.
+    </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-column-full">
+      <label for="suggestions">Suggestions</label>
+      <textarea id="suggestions" formControlName="suggestions" required></textarea>
+    <div class="error" *ngIf="feedbackForm.get('suggestions')?.touched && feedbackForm.get('suggestions')?.invalid">
+      Merci de faire vos suggestions.
+    </div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn-submit" [disabled]="feedbackForm.invalid">Soumettre</button>
+</form>
+

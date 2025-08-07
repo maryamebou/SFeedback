@@ -1,4 +1,8 @@
-<div *ngIf="loading" class="text-center text-gray-500 p-4">Chargement...</div>
+<div *ngIf="loading" class="loading-overlay">
+  <div class="spinner"></div>
+  <p>Chargement...</p>
+</div>
+
 <div *ngIf="error" class="text-red-500">{{ error }}</div>
 <main>
 <div *ngIf="stats && !loading"  class="container">
